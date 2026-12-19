@@ -206,45 +206,29 @@ export function Counter() {
   );
 }`,
 
-  'CompTIA A+': `CompTIA A+ covers practical IT support: hardware, operating systems, troubleshooting, networking basics, and security hygiene. The discipline is to diagnose methodically before replacing components.
+  Kotlin: `Kotlin is a statically typed language used for Android development. Nullable types and the Elvis operator let you handle missing values explicitly.
 
-# Windows: inspect system and network basics.
-systeminfo
-ipconfig /all
+data class Session(val alias: String? = null)
 
-# Test name resolution and connectivity.
-nslookup example.com
-ping example.com`,
+fun loginLine(session: Session): String {
+    val alias = session.alias?.trim()?.takeIf { it.isNotEmpty() } ?: "guest"
+    return "LOGIN AS: " + alias
+}
 
-  'CompTIA Network+': `CompTIA Network+ focuses on network design, addressing, switching, routing, wireless, and troubleshooting. A repeatable test path narrows a failure from the device to the gateway, DNS, and the remote service.
+fun main() {
+    println(loginLine(Session("cutiekitty41")))
+    println(loginLine(Session()))
+}`,
 
-# Inspect the route to a remote host.
-tracert example.com
+  'Android Dev Tools': `Android Studio and the Android SDK provide tools to build, run, and debug Android apps. Use the Gradle wrapper from the project root and ADB with an emulator or a connected test device.
 
-# Query DNS directly.
-nslookup example.com 1.1.1.1
+# Build a debug APK for the app module.
+./gradlew :app:assembleDebug
 
-# Check local listening ports.
-netstat -ano`,
+# Check the available devices and install the debug build.
+adb devices
+adb install -r app/build/outputs/apk/debug/app-debug.apk
 
-  'CompTIA Security+': `CompTIA Security+ covers foundational cybersecurity: identity, secure configuration, risk management, incident response, and network defence. The goal is to reduce risk while keeping systems usable.
-
-# Generate a random password locally with PowerShell.
-$bytes = New-Object byte[] 18
-[Security.Cryptography.RandomNumberGenerator]::Fill($bytes)
-[Convert]::ToBase64String($bytes)
-
-# Principle: use unique passwords and enable MFA.`,
-
-  'Cisco CCNA': `Cisco CCNA validates core networking skills: IPv4/IPv6 addressing, switching, routing, VLANs, wireless, security basics, and automation awareness. Cisco IOS configuration makes intent explicit and testable.
-
-enable
-configure terminal
-interface GigabitEthernet0/1
-  description Uplink to switch
-  switchport mode access
-  switchport access vlan 20
-  no shutdown
-end
-write memory`
+# Read runtime logs from the device.
+adb logcat`
 };

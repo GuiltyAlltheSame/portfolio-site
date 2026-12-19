@@ -34,7 +34,7 @@ const notesTemplate = `
         <span id="notes-help" class="terminal-app__hint">CTRL / CMD + S TO SAVE // ESC TO EXIT</span>
         <div class="terminal-app__actions">
           <button id="notes-clear" class="terminal-app__button terminal-app__button--quiet" type="button">CLEAR</button>
-          <button id="notes-save" class="terminal-app__button" type="button">SAVE NOTE</button>
+          <button id="notes-save" class="terminal-app__button terminal-app__button--primary" type="button">SAVE NOTE</button>
         </div>
       </div>
     </div>
@@ -101,6 +101,7 @@ export function openNotesApp(options = {}) {
 
   function resetClearConfirmation() {
     clearIsArmed = false;
+    clearButton.classList.remove('terminal-app__button--danger');
     clearButton.textContent = 'CLEAR';
 
     if (clearConfirmationTimer) {
@@ -159,6 +160,7 @@ export function openNotesApp(options = {}) {
 
     if (!clearIsArmed) {
       clearIsArmed = true;
+      clearButton.classList.add('terminal-app__button--danger');
       clearButton.textContent = 'CONFIRM CLEAR';
       saveState.textContent = 'PRESS CONFIRM CLEAR TO ERASE LOCAL NOTE';
       clearConfirmationTimer = window.setTimeout(resetClearConfirmation, CLEAR_CONFIRMATION_MS);

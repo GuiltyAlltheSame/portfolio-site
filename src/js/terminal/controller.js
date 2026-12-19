@@ -4,6 +4,7 @@ import { initTerminalInput } from './input.js';
 export function initTerminalController({
   out,
   cmdInput,
+  onCommand,
   onGameCommand,
   onQuit,
   onOpenTheme,
@@ -23,6 +24,7 @@ export function initTerminalController({
     cmdInput,
     commands,
     out,
+    onCommand,
     onGameCommand,
     onBeforeOutput
   });

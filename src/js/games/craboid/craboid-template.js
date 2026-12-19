@@ -1,6 +1,7 @@
-const menuInvaders = Array.from({ length: 27 }, (_, index) => (
-  `<span class="craboid-menu-invader" style="--craboid-cell: ${index}"></span>`
-)).join('');
+import { beetleFrames, patrolShip, spritePreview } from './craboid-sprites.js';
+
+const beetlePreview = beetleFrames.map(frame => spritePreview(frame)).join('');
+const menuInvaders = `<span class="craboid-menu-invader">${beetlePreview}</span>`.repeat(18);
 
 export const craboidTemplate = `
   <div class="game-toolbar craboid-toolbar">
@@ -26,7 +27,7 @@ export const craboidTemplate = `
         <div class="craboid-menu-base craboid-menu-base--two"></div>
         <div class="craboid-menu-base craboid-menu-base--three"></div>
         <div class="craboid-menu-base craboid-menu-base--four"></div>
-        <div class="craboid-menu-ship"></div>
+        ${spritePreview(patrolShip, 'craboid-menu-ship')}
       </div>
 
       <div class="craboid-menu-specs">

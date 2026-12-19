@@ -1,7 +1,8 @@
-/* Terminal utilities: Notes and Pomodoro. Colours inherit the active CRT theme. */
+/* Terminal utilities inherit the active CRT theme. */
 .terminal-app{
   --terminal-app-accent: var(--theme-accent);
   --terminal-app-accent-soft: var(--theme-accent-soft);
+  --terminal-app-danger: #ff8b8b;
   width: 100%;
   min-height: 0;
   display: flex;
@@ -71,19 +72,35 @@
 }
 
 .terminal-app__button--quiet{
-  color: var(--terminal-app-accent);
-  border-color: var(--terminal-app-accent);
+  color: var(--terminal-app-accent-soft);
+  border-color: var(--theme-accent-dim);
 }
 
 .terminal-app__exit:hover,
 .terminal-app__button:hover,
-.terminal-app__exit:focus-visible,
-.terminal-app__button:focus-visible{
+.terminal-app__button--primary{
   color: #000;
-  outline: none;
   background:
     repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, 0.35) 3px 4px),
     var(--terminal-app-accent);
+}
+
+.terminal-app__button--danger{
+  color: var(--terminal-app-danger);
+  border-color: var(--terminal-app-danger);
+}
+
+.terminal-app__button--danger:hover{
+  background: var(--terminal-app-danger);
+}
+
+.terminal-app__exit:focus-visible,
+.terminal-app__button:focus-visible,
+.pomodoro-app__mode:focus-visible{
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--theme-accent-bright);
+  outline-offset: 2px;
 }
 
 .terminal-app__body{
@@ -101,7 +118,7 @@
   pointer-events: none;
   background: repeating-linear-gradient(
     0deg,
-    rgba(255, 255, 255, 0.025) 0 1px,
+    rgba(var(--theme-accent-rgb), 0.035) 0 1px,
     transparent 1px 4px
   );
 }
@@ -164,13 +181,12 @@
 }
 
 .notes-app__editor::placeholder{
-  color: var(--terminal-app-accent);
-  opacity: 0.4;
+  color: var(--terminal-app-accent-soft);
+  opacity: 0.8;
 }
 
 .notes-app__editor:focus{
-  outline: 2px solid var(--terminal-app-accent-soft);
-  outline-offset: -4px;
+  border-color: var(--theme-accent-bright);
 }
 
 .pomodoro-app__body{
@@ -206,7 +222,7 @@
 }
 
 .pomodoro-app__mode + .pomodoro-app__mode{
-  border-left: 2px solid var(--terminal-app-accent);
+  border-left: 1px solid var(--theme-accent-dim);
 }
 
 .pomodoro-app__mode span{
@@ -216,10 +232,8 @@
 }
 
 .pomodoro-app__mode.is-active,
-.pomodoro-app__mode:hover,
-.pomodoro-app__mode:focus-visible{
+.pomodoro-app__mode:hover{
   color: #000;
-  outline: none;
   background:
     repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, 0.4) 3px 4px),
     var(--terminal-app-accent);
@@ -229,6 +243,7 @@
   position: relative;
   z-index: 1;
   min-height: 0;
+  flex: 0 0 auto;
   display: grid;
   place-items: center;
   gap: 0.75rem;
@@ -241,10 +256,9 @@
   display: grid;
   place-items: center;
   border: 2px solid var(--terminal-app-accent);
-  border-radius: 0;
   background: conic-gradient(
     var(--terminal-app-accent) var(--pomodoro-progress),
-    rgba(255, 255, 255, 0.08) var(--pomodoro-progress) 360deg
+    rgba(var(--theme-accent-rgb), 0.15) var(--pomodoro-progress) 360deg
   );
   padding: 7px;
 }
@@ -256,11 +270,7 @@
   align-content: center;
   justify-items: center;
   gap: 0.45rem;
-  border: 2px solid color-mix(in srgb, var(--terminal-app-accent) 75%, transparent);
-  border-radius: inherit;
-  background:
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
-    #000;
+  background: #000;
 }
 
 .pomodoro-app__mode-label,
@@ -302,6 +312,60 @@
   text-align: center;
 }
 
+.theme-switcher__body{
+  display: grid;
+  align-content: safe center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.theme-switcher__choices{
+  display: grid;
+  width: min(100%, 550px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.theme-switcher__choice{
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 64px;
+  text-align: left;
+}
+
+.theme-switcher__choice.is-active:not(:hover){
+  background: rgba(var(--theme-accent-rgb), 0.12);
+}
+
+.theme-switcher__swatch{
+  flex: 0 0 1.25rem;
+  height: 1.25rem;
+  background: var(--swatch-color);
+  box-shadow: inset 0 0 0 1px #000;
+}
+
+.theme-switcher__selected{
+  display: none;
+  margin-left: auto;
+  font-size: 0.68rem;
+}
+
+.theme-switcher__choice.is-active .theme-switcher__selected{
+  display: block;
+}
+
+.theme-switcher__status{
+  margin: 0;
+}
+
+@media (max-width: 480px){
+  .theme-switcher__choices{
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 600px){
   .terminal-app__heading{
     align-items: flex-start;
@@ -335,6 +399,36 @@
 @media (max-height: 600px){
   .pomodoro-app__body{
     justify-content: flex-start;
+  }
+}
+
+@media (max-height: 520px) and (min-width: 600px){
+  .pomodoro-app__body{
+    display: grid;
+    grid-template-columns: minmax(8rem, auto) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    justify-content: stretch;
+    gap: 0.5rem 1rem;
+  }
+
+  .pomodoro-app__display{
+    grid-row: 1 / 4;
+    grid-column: 1;
+  }
+
+  .pomodoro-app__mode-switch,
+  .pomodoro-app__actions,
+  .pomodoro-app__hint{
+    grid-column: 2;
+  }
+
+  .pomodoro-app__dial{
+    width: clamp(116px, 31dvh, 166px);
+  }
+
+  .pomodoro-app__time{
+    font-size: clamp(1.5rem, 5dvh, 2.25rem);
   }
 }
 

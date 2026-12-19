@@ -71,7 +71,7 @@
 <!-- Right text sections -->
        <div class="about-text">
       <h2 class="headline about-greeting">/.Greetings user!</h2>
-      <h2 class="headline about-name"><span class="dossier-key">/.NME:</span> <span class="dossier-value green-text">Artem K.</span></h2>
+      <h2 class="headline about-name"><span class="dossier-key">/.NME:</span> <span class="dossier-value green-text">Artem K</span></h2>
       <h2 class="headline"><span class="dossier-key">/.EXP:</span> <span class="dossier-value">Network engineer</span></h2>
       <h2 class="headline"><span class="dossier-key">/.SPC:</span> <span class="dossier-value green-text">Full-stack developer</span></h2>
       <h2 class="headline"><span class="dossier-key">/.EDU:</span> <span class="dossier-value">applied informatics</span></h2>
@@ -133,10 +133,8 @@ Scan the system and reach out if relevant.</p>
         <li><span>Node.js(Express)</span></li>
         <li><span>WordPress</span></li>
         <li><span>React</span></li>
-        <li class="skill-disabled" aria-disabled="true"><span>CompTIA A+</span></li>
-        <li class="skill-disabled" aria-disabled="true"><span>CompTIA Network+</span></li>
-        <li class="skill-disabled" aria-disabled="true"><span>CompTIA Security+</span></li>
-        <li class="skill-disabled" aria-disabled="true"><span>Cisco CCNA</span></li>
+        <li><span>Kotlin</span></li>
+        <li><span>Android Dev Tools</span></li>
       </ul>
     </div>
 
@@ -171,6 +169,24 @@ Scan the system and reach out if relevant.</p>
   </div>
 
   <div id="screen-host" class="screen-host">
+    <div id="terminal-startup" class="terminal-startup">
+      <div class="terminal-startup-content">
+        <pre class="terminal-monogram" aria-hidden="true">███     ███    ██████████
+████    ███  ████████████
+█████   ███ ████
+███ ██  ████████
+███  ██ ████████
+███   █████  ████████████
+███    ████    ██████████</pre>
+        <p class="terminal-startup-title">NOKOJIMA CORPORATION</p>
+        <button class="terminal-startup-login" type="button" aria-label="Login as: reveal or hide alias">
+          <span class="terminal-login-line" aria-hidden="true">
+            <span>LOGIN AS:</span>
+            <span class="terminal-login-value">/[]X+0/=P]-Z*4</span>
+          </span>
+        </button>
+      </div>
+    </div>
     <pre id="code-output" class="code-block typewriter"></pre>
     <div id="game-screen" class="game-screen hidden" aria-hidden="true"></div>
   </div>
@@ -295,12 +311,12 @@ Scan the system and reach out if relevant.</p>
    </div>
    <div id="review-turnstile" class="turnstile-runtime" aria-hidden="true"></div>
    <div class="name-rating">
-    <div class="stars">
-      <input type="radio" name="rating" id="r5" value="5"><label for="r5">★</label>
-      <input type="radio" name="rating" id="r4" value="4"><label for="r4">★</label>
-      <input type="radio" name="rating" id="r3" value="3"><label for="r3">★</label>
-      <input type="radio" name="rating" id="r2" value="2"><label for="r2">★</label>
-      <input type="radio" name="rating" id="r1" value="1"><label for="r1">★</label>
+    <div class="stars" role="radiogroup" aria-label="Rating">
+      <input type="radio" name="rating" id="r1" value="1" aria-label="1 star"><label for="r1">★</label>
+      <input type="radio" name="rating" id="r2" value="2" aria-label="2 stars"><label for="r2">★</label>
+      <input type="radio" name="rating" id="r3" value="3" aria-label="3 stars"><label for="r3">★</label>
+      <input type="radio" name="rating" id="r4" value="4" aria-label="4 stars"><label for="r4">★</label>
+      <input type="radio" name="rating" id="r5" value="5" aria-label="5 stars"><label for="r5">★</label>
     </div>
     <input name="name" placeholder="Name/Nick" maxlength="30" aria-label="Review author" autocomplete="name" required>
   </div> 

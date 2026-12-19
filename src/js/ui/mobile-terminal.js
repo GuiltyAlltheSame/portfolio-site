@@ -3,6 +3,7 @@ export function initMobileTerminal({ onClose }) {
   const launch = document.getElementById('terminal-open');
   const close = document.getElementById('terminal-close');
   const input = document.getElementById('cmd-input');
+  const screen = document.getElementById('game-screen');
   const mobile = window.matchMedia('(max-width: 768px), (max-height: 520px) and (pointer: coarse)');
   let returnFocus = null;
   const held = new Map();
@@ -72,6 +73,7 @@ export function initMobileTerminal({ onClose }) {
   document.addEventListener('keydown', event => {
     if (!panel.classList.contains('mobile-open')) return;
     if (event.key === 'Escape') {
+      if (screen.dataset.terminalApp) return;
       event.preventDefault();
       dismiss();
     }

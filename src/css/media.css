@@ -37,10 +37,6 @@
     line-height: 1.35;
   }
 
-  .about-photo {
-    max-width: 400px;
-  }
-
   .skill-list li {
     font-size: 1.35rem;
     padding: 6px 14px;
@@ -109,7 +105,7 @@
 /* =========================================================
    <= 992px
    Планшет / узкий desktop
-   About, Skills, Contact уходят в колонку
+   Планшетная навигация и карточки проектов
    ========================================================= */
 @media (max-width: 992px) {
   body {
@@ -127,84 +123,6 @@
 
   .tab {
     flex: 1 1 50%;
-  }
-
-  .about-wrap {
-    flex-direction: column;
-    align-items: stretch;
-    overflow: visible;
-  }
-
-  .about-photo,
-  .about-text {
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    flex: 0 0 auto;
-  }
-
-  .about-text {
-    padding: 0.9rem 0 0 0;
-  }
-
-  .photo-frame {
-    width: auto;
-    max-width: min(92vw, 560px);
-    max-height: 58vh;
-    margin-inline: auto;
-    display: grid;
-    place-items: center;
-  }
-
-  .photo-frame img {
-    width: auto;
-    height: auto;
-    display: block;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-
-  .about-button {
-    align-self: center;
-    margin-inline: auto;
-  }
-
-  .skills-wrap {
-    flex-direction: column;
-    overflow: visible;
-  }
-
-  .skills-wrap .window,
-  #skills-left,
-  #skills-right {
-    width: 100%;
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-
-  #skills-right {
-    min-height: 340px;
-  }
-
-  .contact-wrap {
-    flex-direction: column;
-    flex-wrap: nowrap;
-  }
-
-  .contact-wrap .window {
-    width: 100%;
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-
-  .window.contact-bottom {
-    gap: 1.5rem;
-  }
-
-  #contact-form,
-  #review-form {
-    overflow: visible;
   }
 
   .slider {
@@ -375,16 +293,6 @@
   }
 
   /* CONTACT: три блока столбиком */
-  .contact-wrap {
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .contact-wrap .window {
-    width: 100%;
-    flex: 1 1 auto;
-  }
-
   .social-list.solid {
     font-size: 1rem;
   }
@@ -438,16 +346,6 @@
     font-size: 16px;
   }
 
-  .name-rating {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.7rem;
-  }
-
-  .name-rating .stars {
-    justify-content: center;
-  }
-
   .review-form button,
   .full-btn {
     width: 100%;
@@ -495,11 +393,6 @@
     font-size: 0.68rem;
   }
 
-  .photo-frame {
-    max-width: 100%;
-    max-height: 42vh;
-  }
-
   .row-clock {
     font-size: 0.84rem;
   }
@@ -529,10 +422,6 @@
   .msghead1,
   .msghead3 {
     font-size: 15px;
-  }
-
-  .stars label {
-    font-size: 26px;
   }
 
   .card h4 {
@@ -669,10 +558,6 @@
     font-size: 0.74rem;
   }
 
-  .stars label {
-    font-size: 22px;
-  }
-
   .full-btn {
     font-size: 0.66rem;
   }
@@ -685,10 +570,6 @@
    Экстремально узкие экраны
    ========================================================= */
 @media (max-width: 380px) {
-  .tab {
-    flex: 1 1 100%;
-  }
-
   header h1.huge {
     font-size: 1.2rem;
   }
@@ -760,6 +641,10 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 
+.tab-content:has(> #about.active) {
+  container-type: size;
+}
+
 .crt {
   padding-top: clamp(0.75rem, 1.4vw, 1.3rem);
 }
@@ -791,16 +676,20 @@ header p {
   container-type: inline-size;
 }
 
-/* The scale is based on the width of the text column, not the viewport. */
+/* Keep the dossier labels aligned when a value wraps. */
 .about-text .headline {
-  font-size: clamp(0.875rem, 4.7cqi, 2.5625rem);
-  max-width: 100%;
-  padding-left: 7ch;
-  white-space: normal;
-  overflow-wrap: break-word;
-  word-break: normal;
-  text-indent: -7ch;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.65em;
+  font-size: clamp(0.875rem, 4cqi, 2.5625rem);
   letter-spacing: clamp(0px, 0.12cqi, 2px);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.about-text .about-greeting {
+  display: block;
 }
 
 .subhead {
@@ -830,6 +719,11 @@ header p {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  filter: url('../assets/img/portrait-colors.svg#green');
+}
+
+html[data-theme="orange"] .photo-frame > img {
+  filter: url('../assets/img/portrait-colors.svg#orange');
 }
 
 .thumb {
@@ -840,74 +734,46 @@ header p {
   object-fit: contain;
 }
 
-@media (min-width: 993px) {
+@media (width > 768px) {
   .about-wrap {
-    gap: clamp(0.75rem, 1.5vw, 1.25rem);
-    flex-wrap: nowrap;
+    gap: clamp(1rem, 2vw, 2rem);
+    align-items: stretch;
   }
 
   .about-photo {
-    width: min(38%, 465px);
-    flex: 0 1 min(38%, 465px);
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 clamp(13rem, min(36%, 74cqh), 36rem);
+  }
+
+  .about-photo .photo-frame {
+    flex: 1 0 auto;
   }
 
   .about-text {
-    padding-left: clamp(0.75rem, 1.5vw, 1.25rem);
-  }
-}
-
-@media (max-width: 767px) {
-  .tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
+    gap: clamp(0.45rem, 1.6cqh, 1.35rem);
   }
 
-  .tabs::-webkit-scrollbar {
-    display: none;
+  .about-text .headline {
+    font-size: clamp(0.875rem, min(3.65cqi, 6.2cqh), 5rem);
+    letter-spacing: 0.015em;
   }
 
-  .tab {
-    min-width: 7.25rem;
-    min-height: 44px;
-    flex: 0 0 auto;
-    padding: 0.75rem 1rem;
-    font-size: clamp(0.55rem, 1.7vw, 0.65rem);
+  .about-text .subhead {
+    margin-top: clamp(0.5rem, 2cqh, 1.5rem);
+    font-size: clamp(0.7rem, min(1.7cqi, 3.2cqh), 1.4rem);
   }
 
-  .tab .typewriter {
-    white-space: nowrap;
-  }
-}
-
-@media (max-width: 992px) {
-  .photo-frame {
-    width: min(100%, 43dvh);
-    margin-inline: auto;
-  }
-}
-
-@media (max-width: 600px) {
-  #about.tab-panel.active,
-  #about .about-wrap {
-    min-height: auto;
-    flex: 0 0 auto;
-  }
-
-  #about .about-photo {
-    flex: 0 0 auto;
-  }
-
-  .photo-frame {
-    width: min(100%, 31dvh);
+  .about-text .tagline {
+    margin-bottom: 0;
+    font-size: clamp(0.75rem, min(1.5cqi, 2.8cqh), 1.4rem);
   }
 }
 
 /* Keep every desktop project slot and preview frame the same size. */
-@media (min-width: 769px) {
+@media (width > 768px) {
   .slider {
-    align-items: flex-start;
+    align-items: stretch;
   }
 
   .slider .track {
@@ -927,6 +793,10 @@ header p {
     flex: 0 0 auto;
   }
 
+  .slider .body > p {
+    margin-block: 0.55em 0.65em;
+  }
+
   .slider .card h4 {
     min-width: 0;
     font-size: clamp(0.75rem, 6cqi, 1.4rem);
@@ -935,39 +805,73 @@ header p {
   }
 }
 
-/* =========================================================
-   CONTACT — mobile reading feed
-   One vertical flow: social links, description, forms, reviews.
-   ========================================================= */
-@media (max-width: 768px) {
-  #contact.tab-panel.active,
+/* CONTACT — equal desktop columns with room for the forms to grow. */
+@media (width > 992px) {
   #contact .contact-wrap {
-    min-height: auto;
-    overflow: visible;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #contact .contact-bottom,
+  #contact .contact-right {
+    padding: clamp(0.75rem, 1.2vw, 1.5rem);
+  }
+
+  #contact-form,
+  #review-form {
+    flex: 1 0 auto;
+    gap: clamp(0.5rem, 1.2vh, 0.875rem);
+    padding: 0;
+  }
+
+  #contact-form textarea,
+  #review-form textarea {
+    flex: 1 0 5rem;
+    min-height: 5rem;
+    block-size: 5rem;
+  }
+
+  #contact .little-about {
+    padding-block: 0.75rem;
+    font-size: 1rem;
+  }
+
+  #contact .contact-bottom,
+  #contact .contact-right {
+    gap: clamp(0.75rem, 2vh, 1.25rem);
+  }
+
+  #contact .msghead3 {
+    margin: 0;
+  }
+
+  #contact .review-list {
+    padding: 0 3px 0 0;
+    gap: 0.75rem;
+  }
+
+  #contact .review-item {
+    margin: 0;
+  }
+}
+
+@media (max-width: 992px) {
+  #contact .contact-wrap {
+    grid-template-rows: auto auto minmax(auto, 1fr);
+  }
+
+  #contact .reviews-scroll {
     flex: 0 0 auto;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 768px) {
+  .tab {
+    min-height: 52px;
   }
 
   #contact .contact-wrap {
     gap: clamp(0.75rem, 3vw, 1rem);
-  }
-
-  #contact .contact-wrap .window,
-  #contact .window.contact-bottom {
-    min-height: 0;
-    overflow: visible;
-    flex: 0 0 auto;
-  }
-
-  #contact .social-list.solid,
-  #contact .reviews-scroll {
-    min-height: auto;
-    max-height: none;
-    overflow: visible;
-    flex: 0 0 auto;
-  }
-
-  #contact .desc-like-wrap {
-    margin-top: 0;
   }
 
   #contact .window.contact-bottom {
@@ -977,307 +881,28 @@ header p {
 
   #contact-form,
   #review-form {
-    min-height: auto;
-    overflow: visible;
-    flex: 0 0 auto;
     padding-inline: clamp(0.75rem, 3vw, 1rem);
-  }
-
-  #contact-form input,
-  #review-form input,
-  #contact-form textarea,
-  #review-form textarea {
-    min-height: 44px;
-    font-size: 16px;
-    line-height: 1.25;
-  }
-
-  #contact-form textarea,
-  #review-form textarea {
-    min-height: 8rem;
-    height: 8rem;
-    box-sizing: border-box;
-  }
-
-  #contact-form > input,
-  #review-form input[name="name"] {
-    box-sizing: border-box;
-    height: 44px;
-  }
-
-  #review-form .stars label {
-    height: 44px;
-  }
-
-  #contact .social-list.solid a,
-  #contact .full-btn {
-    min-height: 44px;
-  }
-
-  #contact .review-list {
-    padding-block: 0.75rem;
-  }
-
-  #contact .review-item {
-    overflow-wrap: anywhere;
-  }
-}
-
-/* =========================================================
-   CONTACT — balanced desktop panels
-   Divide the available height between social links / description
-   and the two forms; fields expand instead of leaving empty bands.
-   ========================================================= */
-@media (min-width: 993px) {
-  #contact .contact-wrap {
-    --contact-panel-inset: clamp(16px, 1.2vw, 24px);
-    --contact-action-height: clamp(32px, 4.5vh, 48px);
-    --contact-row-gap: clamp(6px, 1vh, 12px);
-    --contact-heading-height: clamp(22px, 2.8vh, 30px);
-    --contact-top-inset: clamp(10px, 1.2vh, 20px);
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
-  }
-
-  #contact .contact-left {
-    container-type: size;
-    display: grid;
-    /* The separator ends on the same horizontal line as SEND. */
-    grid-template-rows: calc((100% + var(--contact-top-inset) - var(--contact-panel-inset) + var(--contact-action-height)) / 2 - 2px) 2px minmax(0, 1fr);
-  }
-
-  #contact .social-list.solid {
-    overflow: visible;
-    font-size: clamp(16px, 3.7cqh, 26px);
-  }
-
-  #contact .social-list.solid li {
-    flex: 1 1 0;
-    min-height: 0;
-  }
-
-  #contact .social-list.solid a {
-    height: 100%;
-    box-sizing: border-box;
-    padding: 0.2rem clamp(12px, 3cqw, 24px);
-  }
-
-  #contact .social-list.solid i {
-    font-size: 1.15em;
-  }
-
-  #contact .desc-like-block {
-    min-height: 0;
-    padding: clamp(8px, 1.6cqh, 16px) var(--contact-panel-inset) var(--contact-panel-inset);
-  }
-
-  #contact .desc-like-wrap {
-    flex: 1 1 0;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    gap: clamp(12px, 2.4cqh, 24px);
-  }
-
-  #contact .little-about {
-    flex: 1 1 0;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    font-size: clamp(12px, min(2.5cqh, 4cqw), 20px);
-    line-height: 1.4;
-  }
-
-  #contact .little-about.is-scrambling {
-    color: var(--theme-accent);
-    text-shadow: 0 0 8px rgba(var(--theme-accent-rgb), .55);
-  }
-
-  #contact #like-btn {
-    flex: 0 0 auto;
-    margin: 0;
-  }
-
-  #contact .like-status:not(:empty) {
-    margin: 0;
-    font-size: 14px;
-  }
-
-  #contact .window.contact-bottom {
-    container-type: size;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-content: stretch;
-    justify-items: stretch;
-    grid-template-rows:
-      var(--contact-heading-height)
-      var(--contact-action-height)
-      var(--contact-action-height)
-      minmax(52px, 1fr)
-      var(--contact-action-height)
-      var(--contact-heading-height)
-      var(--contact-action-height)
-      minmax(52px, 1fr)
-      var(--contact-action-height);
-    gap: var(--contact-row-gap);
-    padding: var(--contact-top-inset) var(--contact-panel-inset) var(--contact-panel-inset);
-  }
-
-  #contact .contact-right {
-    container-type: inline-size;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: var(--contact-heading-height) minmax(0, 1fr);
-    gap: var(--contact-row-gap);
-    padding: var(--contact-top-inset) var(--contact-panel-inset) var(--contact-panel-inset);
-  }
-
-  #contact-form,
-  #review-form {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    grid-template-rows: subgrid;
-    gap: var(--contact-row-gap);
-    padding: 0;
-    overflow: visible;
-  }
-
-  #contact-form {
-    grid-row: span 5;
-  }
-
-  #review-form {
-    grid-row: span 4;
   }
 
   #contact-form > input,
   #review-form input[name="name"],
   #contact-form textarea,
   #review-form textarea {
-    box-sizing: border-box;
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    min-height: 0;
-    padding: clamp(6px, 1.3cqh, 10px);
-    font-size: clamp(10px, 1.9cqh, 14px);
+    font-size: 1rem;
+    line-height: 1.25;
   }
 
   #contact-form textarea,
   #review-form textarea {
-    height: 100%;
-    resize: none;
+    min-height: 8rem;
   }
 
-  #contact .name-rating {
-    gap: 8px;
-    min-width: 0;
-    height: 100%;
-    align-items: stretch;
+  #review-form .name-rating input[name="name"] {
+    flex-basis: 100%;
   }
 
-  #review-form .stars {
-    gap: clamp(2px, 0.8cqw, 6px);
-    align-self: stretch;
-  }
-
-  #review-form .stars label {
-    width: clamp(24px, 7.2cqw, 42px);
-    height: var(--contact-action-height);
-    flex: 0 0 clamp(24px, 7.2cqw, 42px);
-    font-size: clamp(20px, 4.2cqh, 30px);
-  }
-
-  #review-form input[name="name"] {
-    align-self: stretch;
-  }
-
-  #contact .msghead,
-  #contact .msghead1,
-  #contact .msghead3 {
-    margin: 0;
-    font-size: clamp(14px, 2vh, 20px);
-    line-height: 1.25;
-    justify-self: center;
-    align-self: center;
-  }
-
-  #contact .reviews-scroll {
-    margin: 0;
-  }
-
-  #contact .review-list {
-    padding: 0;
-    gap: var(--contact-row-gap);
-  }
-
-  /* A two-line review shares the height of the two fields opposite it. */
-  #contact .review-item {
-    font-size: clamp(12px, 3cqw, 16.8px);
-    box-sizing: border-box;
-    min-height: calc(2 * var(--contact-action-height) + var(--contact-row-gap));
-    margin: 0;
-    display: grid;
-    grid-template-columns: fit-content(65%) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    gap: 6px 12px;
-    padding: clamp(8px, 1vh, 12px);
-  }
-
-  #contact .review-item b {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  #contact .review-item .stars {
-    margin: 0;
-    justify-self: start;
-  }
-
-  #contact .review-item p {
-    grid-column: 1 / -1;
-    margin: 0;
-    line-height: 1.35;
-  }
-
-  #contact .full-btn,
-  #contact #like-btn {
-    box-sizing: border-box;
-    height: var(--contact-action-height);
-    min-height: var(--contact-action-height);
-    padding: 6px 10px;
-    font-size: clamp(12px, 2.3cqh, 16px);
-    line-height: 1.25;
-  }
-}
-
-/* =========================================================
-   ABOUT — final mobile spacing and four-button navigation
-   ========================================================= */
-@media (max-width: 767px) {
-  .tabs {
-    overflow: visible;
-    flex-wrap: wrap;
-  }
-
-  .tab {
-    min-width: 0;
-    min-height: 52px;
-    flex: 1 1 50%;
-    padding: 0.75rem 0.5rem;
-  }
-
-  #about .photo-frame {
-    width: 100%;
-    margin-inline: 0;
-  }
-
-  #about .about-text {
-    padding-inline: clamp(1rem, 4vw, 1.5rem);
+  #contact .social-list.solid a {
+    min-height: 44px;
   }
 }
 
@@ -1286,7 +911,7 @@ header p {
   #about .about-wrap {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-items: start;
+    align-items: stretch;
     gap: 0;
     padding: 0;
     border: 3px solid var(--theme-accent);
@@ -1327,15 +952,9 @@ header p {
   #about .about-text .headline {
     display: grid;
     grid-template-columns: 54px minmax(0, 1fr);
-    align-items: baseline;
     gap: 10px;
     margin: 0;
-    padding: 0;
-    text-indent: 0;
-    word-spacing: normal;
     letter-spacing: 0;
-    overflow-wrap: normal;
-    word-break: normal;
     font-size: inherit;
     animation: about-file-read 350ms ease-out both;
   }
@@ -1351,7 +970,6 @@ header p {
     min-width: 0;
     color: #eee;
     font: clamp(17px, 4.5vw, 22px)/1.3 'Ac437ApricotPortable', monospace;
-    overflow-wrap: break-word;
   }
   #about .dossier-value.green-text { color: var(--theme-accent); }
 
@@ -1360,16 +978,6 @@ header p {
     margin-bottom: 10px;
     color: #eee;
     font: clamp(10px, 3.1vw, 13px)/1.6 'Press Start 2P', monospace;
-  }
-  #about .about-greeting::after {
-    content: '';
-    display: inline-block;
-    width: 0.65em;
-    height: 1em;
-    margin-left: 0.65em;
-    vertical-align: -0.1em;
-    background: var(--theme-accent);
-    animation: about-file-cursor 1.2s steps(1) infinite;
   }
   #about .about-name .dossier-value {
     font: clamp(16px, 4.9vw, 21px)/1.5 'Press Start 2P', monospace;
@@ -1381,19 +989,16 @@ header p {
   #about .subhead {
     margin: 9px 0 0;
     padding-top: 14px;
-    border-top: 1px solid rgba(var(--theme-accent-rgb), 0.4);
+    border-top: 1px solid var(--theme-accent);
     font: 16px/1.5 'Ac437ApricotPortable', monospace;
     letter-spacing: 0.3px;
-    color: var(--theme-accent-soft);
   }
   #about .about-sep {
     margin: 5px 0;
     border-top-width: 1px;
-    border-color: rgba(var(--theme-accent-rgb), 0.4);
   }
   #about .tagline {
     margin: 0;
-    color: var(--theme-accent-soft);
     font: 17px/1.5 'Ac437ApricotPortable', monospace;
     letter-spacing: 0;
   }
@@ -1403,9 +1008,6 @@ header p {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes about-file-cursor { 50% { opacity: 0; } }
-
 @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
-  #about .about-text .headline,
-  #about .about-greeting::after { animation: none; }
+  #about .about-text .headline { animation: none; }
 }

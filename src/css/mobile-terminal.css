@@ -12,7 +12,6 @@
 .project-tags { color: var(--theme-accent-soft); font: 1rem 'Ac437ApricotPortable', monospace; line-height: 1.4; }
 .card h4[lang="ru"] { font-family: 'Ac437ApricotPortable', monospace; font-size: 1.6rem; }
 .slider .thumb { aspect-ratio: 16 / 10; }
-#projects .proj-wrap { flex: 0 0 auto; }
 .card .body > p { font-family: 'Ac437ApricotPortable', monospace; font-size: 1.25rem; line-height: 1.35; }
 @media (min-width: 1201px) {
   .slider .card { flex: 0 0 calc((100% - 2rem) / 3); }
@@ -21,9 +20,11 @@
 @media (max-width: 768px), (max-height: 520px) and (pointer: coarse) {
   #skills-right { display: none; }
   .terminal-launch { display: block; flex: 0 0 auto; width: 100%; min-height: 52px; padding: .65rem; font-size: 1.1rem; border-width: 0 0 2px; background: rgba(var(--theme-accent-rgb), .12); }
-  #skills.tab-panel.active, #skills .skills-wrap { flex: 0 0 auto; overflow: visible; }
-  #skills-left { flex: 0 0 auto; }
-  #skills-left .row-skills, #skills-left .skill-list { flex: 0 0 auto; overflow: visible; }
+  #skills .skills-wrap { min-height: 0; overflow: visible; }
+  #skills .skills-wrap { flex-direction: column; }
+  #skills-left, #skills-left .row-skills { flex: 1 0 auto; }
+  #skills-left .row-skills, #skills-left .skill-list { overflow: visible; }
+  #skills-left .skill-list { flex: 0 0 auto; }
   #skills-right.mobile-open {
     display: flex; position: fixed; z-index: 100; top: var(--terminal-top, 0px); left: 0; width: 100%;
     height: var(--terminal-height, 100dvh); min-height: 0; max-height: none; margin: 0; border: 0;
@@ -50,13 +51,16 @@
   #pball-canvas { width: 100%; height: auto; flex: 0 0 auto; aspect-ratio: 900 / 520; object-fit: contain; }
   .game-touch-controls { display: flex; flex: 0 0 auto; gap: .5rem; padding: .7rem; margin-top: auto; }
   .game-touch-controls button { flex: 1; min-height: 56px; padding: .5rem; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; font: 1.2rem 'Ac437ApricotPortable', monospace; }
+  .craboid-stage .game-touch-controls { padding: 0; margin-top: 0; }
+  .craboid-stage .game-touch-controls button { border-width: 2px; }
   #skills-right .terminal-app__heading { flex-wrap: wrap; gap: .25rem; }
   #skills-right .terminal-app__meta { font-size: .65rem; }
   #skills-right .terminal-app__button, #skills-right .terminal-app__exit { min-height: 44px; }
-  #skills-right .theme-switcher__window { padding: 1rem; width: 100%; }
-  #skills-right .theme-switcher__choices { flex-direction: column; }
-  #skills-right .theme-switcher__choice { min-height: 64px; }
-  #skills-right .theme-switcher { overflow-y: auto; }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  #skills-right .craboid-stage { justify-content: center; }
+  .craboid-stage .craboid-canvas-wrap { flex: 0 1 auto; aspect-ratio: 900 / 520; }
 }
 
 @media (max-height: 520px) and (max-width: 768px), (max-height: 520px) and (pointer: coarse) {
@@ -73,6 +77,7 @@
   #pball-canvas, .craboid-canvas-wrap { grid-column: 1; grid-row: 2; min-height: 0; height: 100%; }
   #pball-canvas { aspect-ratio: auto; }
   .game-touch-controls { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: 1fr; gap: .25rem; margin: 0; padding: 0; }
-  .craboid-stage .game-touch-controls { grid-template-columns: 1fr 1fr; }
+  .craboid-stage .game-touch-controls { grid-template-columns: 1fr 1fr; align-content: center; }
+  .craboid-stage .game-touch-controls button { min-height: 44px; }
   .game-touch-controls button { min-height: 0; }
 }
