@@ -21,25 +21,28 @@ const THEME_PALETTES = Object.freeze({
 });
 
 const themeSwitcherTemplate = `
-  <section class="theme-switcher" aria-labelledby="theme-switcher-title">
-    <div class="theme-switcher__window">
-      <div class="theme-switcher__header">
-        <p class="theme-switcher__eyebrow">SYSTEM UTILITY // 04</p>
-        <h2 id="theme-switcher-title">THEME SWITCHER</h2>
+  <section class="terminal-app terminal-app--theme" aria-labelledby="theme-switcher-title">
+    <header class="terminal-app__toolbar">
+      <div class="terminal-app__heading">
+        <span id="theme-switcher-title" class="terminal-app__title">THEME</span>
+        <span class="terminal-app__meta">CRT COLOR PROFILE</span>
       </div>
-      <p class="theme-switcher__copy">SELECT A CRT COLOR PROFILE FOR THE ENTIRE INTERFACE.</p>
+      <button class="terminal-app__exit" type="button" data-terminal-app-close>EXIT</button>
+    </header>
+    <div class="terminal-app__body theme-switcher__body">
       <div class="theme-switcher__choices" role="group" aria-label="CRT color profile">
-        <button class="theme-switcher__choice" type="button" data-theme-choice="green">
-          <span class="theme-switcher__swatch theme-switcher__swatch--green" aria-hidden="true"></span>
+        <button class="terminal-app__button theme-switcher__choice" type="button" data-theme-choice="green">
+          <span class="theme-switcher__swatch" style="--swatch-color: ${THEME_PALETTES.green.accent}" aria-hidden="true"></span>
           <span>GREEN CRT</span>
+          <span class="theme-switcher__selected" aria-hidden="true">ACTIVE</span>
         </button>
-        <button class="theme-switcher__choice" type="button" data-theme-choice="orange">
-          <span class="theme-switcher__swatch theme-switcher__swatch--orange" aria-hidden="true"></span>
+        <button class="terminal-app__button theme-switcher__choice" type="button" data-theme-choice="orange">
+          <span class="theme-switcher__swatch" style="--swatch-color: ${THEME_PALETTES.orange.accent}" aria-hidden="true"></span>
           <span>ORANGE CRT</span>
+          <span class="theme-switcher__selected" aria-hidden="true">ACTIVE</span>
         </button>
       </div>
-      <p class="theme-switcher__status" data-theme-status aria-live="polite"></p>
-      <button class="theme-switcher__exit" type="button" data-terminal-app-close>[ EXIT ]</button>
+      <p class="terminal-app__hint theme-switcher__status" data-theme-status aria-live="polite"></p>
     </div>
   </section>
 `;

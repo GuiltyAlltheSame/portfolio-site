@@ -1,4 +1,5 @@
 import { getThemePalette } from '../../ui/theme-switcher.js';
+import { beetleFrames, patrolShip } from './craboid-sprites.js';
 
 const CANVAS_WIDTH = 900;
 const CANVAS_HEIGHT = 520;
@@ -31,7 +32,15 @@ const FIELD_MARGIN = 24;
 const MAX_FRAME_DELTA_SECONDS = 0.05;
 
 const ENEMY_ROW_POINTS = [30, 20, 20, 10, 10];
+const ENEMY_FIRE_COLOR = '#ff6b57';
 const CONTROL_KEYS = new Set(['ArrowLeft', 'ArrowRight', ' ', 'Spacebar', 'p', 'P', 'Enter', 'Escape']);
+
+function buildCanvasSprite({ width, height, paths }) {
+  return { width, height, layers: Object.values(paths).map(path => new Path2D(path)) };
+}
+
+const beetleSprites = beetleFrames.map(buildCanvasSprite);
+const shipSprite = buildCanvasSprite(patrolShip);
 
 let activeSession = null;
 
@@ -116,6 +125,7 @@ function createBaseBlocks() {
 
 function createCraboidSession({ canvas, onRequestMenu }) {
   const ctx = canvas.getContext('2d');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const skillsPanel = document.getElementById('skills');
   const scoreEl = document.getElementById('craboid-score');
   const livesEl = document.getElementById('craboid-lives');
@@ -496,7 +506,7 @@ function createCraboidSession({ canvas, onRequestMenu }) {
     addFlash(
       bullet.x + bullet.width / 2,
       bullet.y + bullet.height / 2,
-      '#ff6b57'
+      ENEMY_FIRE_COLOR
     );
     enemyBullets = [];
     playerBullets = [];
@@ -618,31 +628,28 @@ function createCraboidSession({ canvas, onRequestMenu }) {
     ctx.setLineDash([]);
   }
 
-  function drawEnemies() {
-    const { accent, accentRgb } = getThemePalette();
-
+  function drawSprite(sprite, rect, colors) {
+    const pixelSize = 2;
     ctx.save();
-
-    enemies.forEach((enemy) => {
-      if (!enemy.alive) {
-        return;
-      }
-
-      const rect = getEnemyRect(enemy);
-      const insetOffset = formation.frame === 0 ? 4 : 6;
-
-      ctx.fillStyle = `rgba(${accentRgb}, 0.12)`;
-      ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(rect.x + 1, rect.y + 1, rect.width - 2, rect.height - 2);
-      ctx.fillStyle = accent;
-      ctx.fillRect(rect.x + insetOffset, rect.y + 6, 4, 4);
-      ctx.fillRect(rect.x + rect.width - insetOffset - 4, rect.y + 6, 4, 4);
-      ctx.fillRect(rect.x + 7, rect.y + rect.height - 7, rect.width - 14, 3);
+    ctx.translate(
+      Math.round(rect.x + (rect.width - sprite.width * pixelSize) / 2),
+      Math.round(rect.y + (rect.height - sprite.height * pixelSize) / 2)
+    );
+    ctx.scale(pixelSize, pixelSize);
+    sprite.layers.forEach((path, index) => {
+      ctx.fillStyle = colors[index];
+      ctx.fill(path);
     });
-
     ctx.restore();
+  }
+
+  function drawEnemies() {
+    const { accent, soft, bright } = getThemePalette();
+    const colors = [accent, soft, bright];
+    const sprite = beetleSprites[reducedMotion.matches ? 0 : formation.frame];
+    enemies.forEach((enemy) => {
+      if (enemy.alive) drawSprite(sprite, getEnemyRect(enemy), colors);
+    });
   }
 
   function drawBases() {
@@ -663,7 +670,7 @@ function createCraboidSession({ canvas, onRequestMenu }) {
   }
 
   function drawPlayer(timestamp) {
-    const { accent, bright } = getThemePalette();
+    const { accent, soft, bright } = getThemePalette();
 
     if (lives <= 0) {
       return;
@@ -676,21 +683,7 @@ function createCraboidSession({ canvas, onRequestMenu }) {
       return;
     }
 
-    ctx.save();
-    ctx.fillStyle = bright;
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(player.x + player.width / 2, player.y);
-    ctx.lineTo(player.x + player.width, player.y + player.height);
-    ctx.lineTo(player.x + player.width * 0.62, player.y + player.height * 0.78);
-    ctx.lineTo(player.x + player.width * 0.5, player.y + player.height);
-    ctx.lineTo(player.x + player.width * 0.38, player.y + player.height * 0.78);
-    ctx.lineTo(player.x, player.y + player.height);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
+    drawSprite(shipSprite, player, [accent, bright, soft]);
   }
 
   function drawProjectiles() {
@@ -703,7 +696,7 @@ function createCraboidSession({ canvas, onRequestMenu }) {
       ctx.fillRect(bullet.x, bullet.y, bullet.width, bullet.height);
     });
 
-    ctx.fillStyle = '#ff6b57';
+    ctx.fillStyle = ENEMY_FIRE_COLOR;
     enemyBullets.forEach((bullet) => {
       ctx.fillRect(bullet.x, bullet.y, bullet.width, bullet.height);
     });

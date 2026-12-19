@@ -1,4 +1,5 @@
 import { initTerminalController } from './terminal/controller.js';
+import { initTerminalLogin } from './terminal/startup-login.js';
 import {
   closeActiveTerminalApp,
   openNotesApp,
@@ -18,7 +19,6 @@ import { initStarfield } from './ui/starfield.js';
 import { initThemeSwitcher, openThemeSwitcher } from './ui/theme-switcher.js';
 import { initTurnstile } from './ui/turnstile.js';
 import { initMobileTerminal } from './ui/mobile-terminal.js';
-import { initContactLayout } from './ui/contact-layout.js';
 import { initTextScramble } from './ui/text-scramble.js';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -29,11 +29,23 @@ document.addEventListener('DOMContentLoaded', () => {
   initTextScramble();
 
   const out = document.getElementById('code-output');
+  const terminalStartup = document.getElementById('terminal-startup');
+  const gameScreen = document.getElementById('game-screen');
+  initTerminalLogin(terminalStartup);
+
+  function showTerminalStartup() {
+    terminalStartup.classList.remove('hidden');
+  }
+
+  function dismissTerminalStartup() {
+    terminalStartup.classList.add('hidden');
+  }
 
   registerGames();
 
   const gameController = createGameController();
-  gameController.bindExit();
+  gameController.bindExit(showTerminalStartup);
+  gameScreen.addEventListener('portfolio:terminalexit', showTerminalStartup);
 
   function openTerminalUtility(openUtility) {
     // A utility owns the terminal screen, so stop and clear any active game
@@ -43,18 +55,22 @@ document.addEventListener('DOMContentLoaded', () => {
     openUtility();
   }
 
-  function quitTerminalScreen() {
+  function closeTerminalScreen() {
     if (closeActiveTerminalApp()) {
       return true;
     }
 
-    const gameScreen = document.getElementById('game-screen');
-
-    if (!gameScreen || gameScreen.classList.contains('hidden')) {
+    if (gameScreen.classList.contains('hidden')) {
       return false;
     }
 
     closeGameScreen(() => gameController.stopActiveGame());
+    return true;
+  }
+
+  function quitTerminalScreen() {
+    if (!closeTerminalScreen()) return false;
+    showTerminalStartup();
     return true;
   }
 
@@ -64,8 +80,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initTerminalController({
     out,
     cmdInput,
+    onCommand: dismissTerminalStartup,
     onQuit: quitTerminalScreen,
-    onBeforeOutput: quitTerminalScreen,
+    onBeforeOutput: closeTerminalScreen,
     onOpenTheme() {
       openTerminalUtility(openThemeSwitcher);
     },
@@ -86,20 +103,18 @@ document.addEventListener('DOMContentLoaded', () => {
   initTabsUI({
     onBeforeChange({ from }) {
       if (from !== 'skills') return;
-      gameController.stopActiveGame();
-      const screen = document.getElementById('game-screen');
-      if (!screen.classList.contains('hidden') && !screen.dataset.terminalApp) closeGameScreen();
+      if (!gameScreen.classList.contains('hidden') && !gameScreen.dataset.terminalApp) quitTerminalScreen();
       mobileTerminal.dismiss({ restoreFocus: false });
     }
   });
   initSkillsCode({ out, codeSamples, onSelect(trigger) {
+    dismissTerminalStartup();
     closeActiveTerminalApp();
     gameController.stopActiveGame();
     closeGameScreen();
     mobileTerminal.open({ trigger });
   } });
   initProjects({ projects: demoProjects });
-  initContactLayout();
 
 });
 

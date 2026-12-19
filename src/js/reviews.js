@@ -38,11 +38,14 @@ async function loadReviews() {
   list.innerHTML = '';
 
   data.forEach(r => {
+    const rating = Math.max(0, Math.min(5, Math.trunc(Number(r.rating)) || 0));
     list.insertAdjacentHTML(
       'beforeend',
       `<li class="review-item">
-        <b>${escapeHtml(r.name)}</b>
-        <span class="stars">${'★'.repeat(r.rating)}</span>
+        <div class="review-header">
+          <b>${escapeHtml(r.name)}</b>
+          <span class="review-rating" role="img" aria-label="${rating} out of 5 stars">${'★'.repeat(rating)}</span>
+        </div>
         <p>${escapeHtml(r.comment)}</p>
        </li>`
     );

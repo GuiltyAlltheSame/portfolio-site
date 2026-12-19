@@ -96,9 +96,14 @@ export function openTerminalApp({
     }
   };
 
+  function exit() {
+    api.close();
+    screen.dispatchEvent(new Event('portfolio:terminalexit'));
+  }
+
   function handleScreenClick(event) {
     if (event.target.closest('[data-terminal-app-close]')) {
-      api.close();
+      exit();
     }
   }
 
@@ -106,7 +111,7 @@ export function openTerminalApp({
     if (event.key !== 'Escape') return;
 
     event.preventDefault();
-    api.close();
+    exit();
   }
 
   activeTerminalApp = api;

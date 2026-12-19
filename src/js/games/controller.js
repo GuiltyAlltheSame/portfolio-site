@@ -64,7 +64,7 @@ export function createGameController() {
     activeGame = null;
   }
 
-  function bindExit() {
+  function bindExit(onExit) {
     const gameScreen = document.getElementById('game-screen');
 
     if (!gameScreen) return;
@@ -74,9 +74,8 @@ export function createGameController() {
 
       if (!closeButton) return;
 
-      closeGameScreen(() => {
-        stopActiveGame();
-      });
+      closeGameScreen(stopActiveGame);
+      onExit?.();
     });
   }
 

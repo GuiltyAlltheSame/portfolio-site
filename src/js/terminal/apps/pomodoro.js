@@ -31,7 +31,7 @@ const pomodoroTemplate = `
       <button class="terminal-app__exit" type="button" data-terminal-app-close>EXIT</button>
     </header>
 
-    <div class="pomodoro-app__body">
+    <div class="terminal-app__body pomodoro-app__body">
       <div class="pomodoro-app__mode-switch" role="tablist" aria-label="Pomodoro timer mode">
         <button class="pomodoro-app__mode" type="button" data-pomodoro-mode="focus" role="tab">FOCUS <span>25</span></button>
         <button class="pomodoro-app__mode" type="button" data-pomodoro-mode="short" role="tab">SHORT <span>05</span></button>
@@ -52,7 +52,7 @@ const pomodoroTemplate = `
 
       <div class="pomodoro-app__actions">
         <button id="pomodoro-reset" class="terminal-app__button terminal-app__button--quiet" type="button">RESET</button>
-        <button id="pomodoro-start" class="terminal-app__button" type="button">START FOCUS</button>
+        <button id="pomodoro-start" class="terminal-app__button terminal-app__button--primary" type="button">START FOCUS</button>
         <button id="pomodoro-skip" class="terminal-app__button terminal-app__button--quiet" type="button">SKIP</button>
       </div>
 

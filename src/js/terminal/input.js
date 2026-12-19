@@ -2,6 +2,7 @@ export function initTerminalInput({
   cmdInput,
   commands,
   out,
+  onCommand,
   onGameCommand,
   onBeforeOutput
 }) {
@@ -97,6 +98,7 @@ export function initTerminalInput({
 
     if (!raw) return;
 
+    onCommand?.();
     addToHistory(raw);
 
     if (commands[name]) {

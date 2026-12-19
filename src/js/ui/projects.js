@@ -29,8 +29,11 @@ export function initProjects({ projects }) {
     track.appendChild(li);
   });
 
+  const scrollArea = slider.closest('.tab-content');
   slider.addEventListener('wheel', (e) => {
     const canScrollHorizontally = slider.scrollWidth > slider.clientWidth;
+    const hasVerticalOverflow = scrollArea && scrollArea.scrollHeight > scrollArea.clientHeight + 1;
+    if (hasVerticalOverflow) return;
     if (!canScrollHorizontally || e.deltaY === 0) return;
     e.preventDefault();
     slider.scrollLeft += e.deltaY;

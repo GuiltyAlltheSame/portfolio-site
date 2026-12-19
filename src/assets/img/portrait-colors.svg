@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" color-interpolation-filters="sRGB">
+  <!-- Align the tinted highlights with the site accents and preserve neutral tones. -->
+  <filter id="green">
+    <feColorMatrix type="matrix" values="
+      0.544 0.456 0     0 0
+      0.029 0.971 0     0 0
+      0     0     1     0 0
+      0     0     0     1 0"/>
+  </filter>
+  <filter id="orange">
+    <feColorMatrix type="matrix" values="
+      1     0      0      0 0
+      0.057 0.943  0      0 0
+      0    -0.025  1.025  0 0
+      0     0      0      1 0"/>
+  </filter>
+</svg>

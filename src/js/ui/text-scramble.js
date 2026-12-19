@@ -1,5 +1,9 @@
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/\\<>[]{}*+=-';
 
+export function randomScrambleGlyph() {
+  return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+}
+
 export function initTextScramble() {
   const target = document.querySelector('#contact .little-about');
   if (!target || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -46,7 +50,7 @@ export function initTextScramble() {
     if (!timer) {
       timer = setInterval(() => {
         active.forEach((span) => {
-          span.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          span.textContent = randomScrambleGlyph();
         });
       }, 58);
     }
