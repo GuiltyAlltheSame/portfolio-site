@@ -1,19 +1,21 @@
 export function initSkillsCode({ out, codeSamples, onSelect }) {
   if (!out || !codeSamples) return;
 
-  function typeText(el, txt, speed = 1) {
+  function typeText(el, txt) {
     clearInterval(el._timer);
     el.textContent = '';
+    el.scrollTop = 0;
     el.dataset.typing = 'true';
 
     let i = 0;
     el._timer = setInterval(() => {
-      el.textContent += txt.charAt(i++);
-      if (i > txt.length) {
+      i += 4;
+      el.textContent = txt.slice(0, i);
+      if (i >= txt.length) {
         clearInterval(el._timer);
         el.dataset.typing = 'false';
       }
-    }, speed);
+    }, 16);
   }
 
   document.querySelectorAll('.skill-list li').forEach((li) => {

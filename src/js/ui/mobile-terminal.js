@@ -1,24 +1,27 @@
 export function initMobileTerminal({ onClose }) {
   const panel = document.getElementById('skills-right');
+  const dialog = document.getElementById('terminal-dialog');
+  const desktopParent = panel.parentNode;
+  const desktopNext = panel.nextSibling;
   const launch = document.getElementById('terminal-open');
   const close = document.getElementById('terminal-close');
   const input = document.getElementById('cmd-input');
   const screen = document.getElementById('game-screen');
   const mobile = window.matchMedia('(max-width: 768px), (max-height: 520px) and (pointer: coarse)');
   let returnFocus = null;
+  let viewportFrame = 0;
   const held = new Map();
 
   function open({ trigger } = {}) {
-    if (!mobile.matches) return;
+    if (!mobile.matches || dialog.open) return;
     returnFocus = trigger || document.activeElement;
+    dialog.append(panel);
     panel.classList.add('mobile-open');
-    panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-modal', 'true');
-    panel.setAttribute('aria-label', 'Skills terminal');
+    fitViewport();
+    dialog.showModal();
     launch.setAttribute('aria-expanded', 'true');
-    document.querySelector('.tabs').inert = true;
-    document.getElementById('skills-left').inert = true;
     close.focus({ preventScroll: true });
+    scheduleViewportFit();
   }
 
   function sendKey(type, key) {
@@ -32,21 +35,24 @@ export function initMobileTerminal({ onClose }) {
     panel.querySelectorAll('.is-pressed').forEach(button => button.classList.remove('is-pressed'));
   }
   function dismiss({ restoreFocus = true } = {}) {
-    const wasOpen = panel.classList.contains('mobile-open');
+    if (!dialog.open) return;
     releaseKeys();
-    if (wasOpen) onClose?.();
+    input.blur();
+    dialog.close();
     panel.classList.remove('mobile-open');
-    panel.removeAttribute('role');
-    panel.removeAttribute('aria-modal');
-    panel.removeAttribute('aria-label');
+    desktopParent.insertBefore(panel, desktopNext);
     launch.setAttribute('aria-expanded', 'false');
-    document.querySelector('.tabs').inert = false;
-    document.getElementById('skills-left').inert = false;
-    if (wasOpen && restoreFocus && returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+    onClose?.();
+    if (restoreFocus && returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+    returnFocus = null;
   }
 
   launch.addEventListener('click', () => open({ trigger: launch }));
   close.addEventListener('click', () => dismiss());
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    if (!screen.dataset.terminalApp) dismiss();
+  });
   // Capture each pointer so held controls also work when a thumb slides away.
   panel.addEventListener('pointerdown', event => {
     const button = event.target.closest('[data-game-key]');
@@ -70,33 +76,26 @@ export function initMobileTerminal({ onClose }) {
   panel.addEventListener('lostpointercapture', release);
   window.addEventListener('blur', releaseKeys);
 
-  document.addEventListener('keydown', event => {
-    if (!panel.classList.contains('mobile-open')) return;
-    if (event.key === 'Escape') {
-      if (screen.dataset.terminalApp) return;
-      event.preventDefault();
-      dismiss();
-    }
-    if (event.key !== 'Tab') return;
-    const focusable = [...panel.querySelectorAll('button, input, textarea, [tabindex="0"]')]
-      .filter(element => !element.disabled && element.getClientRects().length);
-    const first = focusable[0];
-    const last = focusable.at(-1);
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault(); last?.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault(); first?.focus();
-    }
-  });
   mobile.addEventListener('change', () => dismiss({ restoreFocus: false }));
 
   function fitViewport() {
     const viewport = window.visualViewport;
-    panel.style.setProperty('--terminal-height', `${viewport?.height || innerHeight}px`);
-    panel.style.setProperty('--terminal-top', `${viewport?.offsetTop || 0}px`);
+    dialog.style.setProperty('--terminal-width', `${viewport?.width || innerWidth}px`);
+    dialog.style.setProperty('--terminal-height', `${viewport?.height || innerHeight}px`);
+    dialog.style.setProperty('--terminal-top', `${viewport?.offsetTop || 0}px`);
+    dialog.style.setProperty('--terminal-left', `${viewport?.offsetLeft || 0}px`);
   }
-  window.visualViewport?.addEventListener('resize', fitViewport);
-  window.visualViewport?.addEventListener('scroll', fitViewport);
-  fitViewport();
+
+  function scheduleViewportFit() {
+    if (!dialog.open || viewportFrame) return;
+    viewportFrame = requestAnimationFrame(() => {
+      viewportFrame = 0;
+      if (dialog.open) fitViewport();
+    });
+  }
+
+  window.addEventListener('resize', scheduleViewportFit);
+  window.visualViewport?.addEventListener('resize', scheduleViewportFit);
+  window.visualViewport?.addEventListener('scroll', scheduleViewportFit);
   return { open, dismiss };
 }

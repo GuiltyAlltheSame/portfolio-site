@@ -1749,6 +1749,10 @@ footer {
   box-shadow: 0 0 8px rgba(255, 107, 107, .35);
 }
 
+#review-form .full-btn[data-state="success"] {
+  font-size: clamp(0.625rem, 1.18vw, 0.875rem);
+}
+
 @keyframes formButtonFlicker{
   50%{ opacity: .42; }
 }

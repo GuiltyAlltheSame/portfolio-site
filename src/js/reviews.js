@@ -83,7 +83,7 @@ async function sendReview(form) {
     await submitReview(payload, token, fd.get('company'));
 
     form.reset();
-    setFormStatus('REVIEW', 'AWAITING APPROVAL', 'success');
+    setFormStatus('REVIEW', 'PENDING APPROVAL', 'success', { compact: true, resetAfter: 5000 });
     loadReviews();
   } catch (error) {
     console.error('Review submit error:', error);
