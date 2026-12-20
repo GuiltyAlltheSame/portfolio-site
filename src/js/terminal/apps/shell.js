@@ -1,3 +1,5 @@
+import { restoreTerminalFocus } from '../focus.js';
+
 let activeTerminalApp = null;
 
 function getShell(overrides = {}) {
@@ -92,7 +94,7 @@ export function openTerminalApp({
       cmdInput.placeholder = previousState.placeholder || 'type command...';
       cmdInput.disabled = previousState.disabled;
       activeTerminalApp = null;
-      cmdInput.focus();
+      restoreTerminalFocus(cmdInput);
     }
   };
 

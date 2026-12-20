@@ -1,3 +1,5 @@
+import { restoreTerminalFocus } from '../terminal/focus.js';
+
 function getShellEls() {
   return {
     out: document.getElementById('code-output'),
@@ -26,6 +28,9 @@ function escapeHtml(value) {
 function revealGameScreen(placeholder) {
   const { out, cmdInput, gameScreen } = getShellEls();
 
+  if (document.activeElement === cmdInput && cmdInput.closest('#terminal-dialog[open]')) {
+    restoreTerminalFocus(cmdInput);
+  }
   out.classList.add('hidden');
   gameScreen.classList.remove('hidden');
   gameScreen.setAttribute('aria-hidden', 'false');
@@ -132,5 +137,5 @@ export function closeGameScreen(onClose) {
   out.classList.remove('hidden');
 
   cmdInput.placeholder = 'type command...';
-  cmdInput.focus();
+  restoreTerminalFocus(cmdInput);
 }

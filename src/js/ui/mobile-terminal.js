@@ -82,8 +82,8 @@ export function initMobileTerminal({ onClose }) {
     const viewport = window.visualViewport;
     dialog.style.setProperty('--terminal-width', `${viewport?.width || innerWidth}px`);
     dialog.style.setProperty('--terminal-height', `${viewport?.height || innerHeight}px`);
-    dialog.style.setProperty('--terminal-top', `${viewport?.offsetTop || 0}px`);
-    dialog.style.setProperty('--terminal-left', `${viewport?.offsetLeft || 0}px`);
+    dialog.style.setProperty('--terminal-top', `${Math.max(0, viewport?.offsetTop || 0)}px`);
+    dialog.style.setProperty('--terminal-left', `${Math.max(0, viewport?.offsetLeft || 0)}px`);
   }
 
   function scheduleViewportFit() {
@@ -97,5 +97,7 @@ export function initMobileTerminal({ onClose }) {
   window.addEventListener('resize', scheduleViewportFit);
   window.visualViewport?.addEventListener('resize', scheduleViewportFit);
   window.visualViewport?.addEventListener('scroll', scheduleViewportFit);
+  dialog.addEventListener('focusin', scheduleViewportFit);
+  dialog.addEventListener('focusout', scheduleViewportFit);
   return { open, dismiss };
 }

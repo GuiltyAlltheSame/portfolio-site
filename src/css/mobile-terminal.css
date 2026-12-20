@@ -20,6 +20,7 @@
 }
 #terminal-dialog[open] { display: flex; }
 #terminal-dialog::backdrop { background: #000; }
+body:has(> #terminal-dialog[open]) > footer { visibility: hidden; }
 .game-touch-controls .is-pressed { color: #000; background: var(--theme-accent); }
 .skill-list li[role="button"] { cursor: pointer; }
 .skill-list li:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: -2px; }
